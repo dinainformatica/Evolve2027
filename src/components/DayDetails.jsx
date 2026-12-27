@@ -28,7 +28,7 @@ export default function DayDetails({ month, selectedDay }) {
 
             <div className="daily-progress">
 
-                <div className="pregress-header">
+                <div className="progress-header">
                     <strong>Atividades concluídas</strong>
                     <span>0%</span>
                 </div>

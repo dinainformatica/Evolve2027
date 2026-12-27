@@ -506,9 +506,87 @@ button {
 }
 
 /* DETALHES DO DIA */
+.selected-date {
+    text-transform: capitalize;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.day-details > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.daily-progress {
+    margin: 24px 0;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.progress-header span  {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.progress-track {
+    height: 8px;
+    border-radius: 20px;
+    background: #e0e7ff;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+    transition: width 0.3s;
+}
+
+.empty-activities {
+    padding: 30px 12px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+}
+
+.empty-activities svg {
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.empty-activities h3 {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.empty-activities p {
+    font-size: 13px;
+}
 
 
 /* RESPONSIVIDADE */
+@media(max-width: 1250px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
     .sidebar {
         width: 76px;
@@ -539,5 +617,44 @@ button {
 
     .welcome h1 {
         font-size: 28px;
+    }
+
+    .dashboard-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    .stat-top {
+        flex-wrap: wrap;
+    }
+
+    .calendar-day {
+        min-height: 60px;
+        padding: 5px;
+        font-size: 12px;
+    }
+
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .panel {
+        padding: 9px;
+    }
+
+    .weekday {
+        font-size: 9px;
+    }
+
+    .month-controls {
+        width: 100%;
     }
 }
