@@ -5,6 +5,8 @@ import {
     Section
 } from 'lucide-react';
 
+import { activities } from '../data/activities'
+
 const months = [
     'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Jullho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
 ];
@@ -17,7 +19,8 @@ export default function Calendar({
     month,
     setMonth,
     selectedDay,
-    setSelectedDay
+    setSelectedDay,
+    records = {}
 }) {
 
     const year = 2027;
@@ -95,17 +98,46 @@ export default function Calendar({
                         );
                     }
 
+                    const dateKey = `2027-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+
+                    const dayActivities = records[dateKey] || [];
+
+                    const isActive = dayActivities.length > 0;
+
                     return (
                         <button
                             key={index}
                             className={`calendar-day ${
-                                selectedDay ===  day ? 'selected' : ''
-                            }`}
+                                selectedDay ===  day ? 'selected' : ''}
+                                ${isActive ? 'has-activity' : ''}
+                            `}
                             onClick={() => setSelectedDay(day)}
                         >
-                            <span>
+                            <div className="calendar-day-header">
+
+                                <span>
                                 {day}
                             </span>
+
+                            {isActive && <div className='active-dot' />}
+
+                            </div>
+
+                            <div className="calendar-activities">
+
+                                {activities.filter(activity => dayActivities.includes(activity.id))
+                                .map(({id, icon: Icon, color, name }) => (
+
+                                    <div
+                                        key={id}
+                                        className={`calendar-activity-icon ${color}`}
+                                        title={name}
+                                    >
+                                        <Icon size={14} />
+                                    </div>
+                                ))}
+                                
+                            </div>
                         </button>
                     )
                 })}

@@ -5,60 +5,52 @@ import {
     Target,
     BookOpen,
     Settings
-} from 'lucide-react'
+} from 'lucide-react';
 
-export default function Sidebar({
-    activePage,
-    setActivePage
-}) {
+export default function Sidebar({ activePage, setActivePage }) {
 
     const menuItems = [
         { id: 'dashboard', label: 'Visão geral', icon: LayoutDashboard },
         { id: 'calendar', label: 'Calendário', icon: CalendarDays },
         { id: 'goals', label: 'Metas e objetivos', icon: Target },
         { id: 'books', label: 'Biblioteca', icon: BookOpen },
-        { id: 'settings', label: 'Configurações', icon: Settings}
+        { id: 'settings', label: 'Configurações', icon: Settings }
     ];
 
     return (
-       <aside className="sidebar">
+        <aside className="sidebar">
 
-        <div className="brand">
+            <div className="brand">
+                <div className="brand-icon">
+                    <Sprout size={27} />
+                </div>
 
-            <div className="brand-icon">
-
-                <Sprout size={27} />
+                <div>
+                    <h2>evolve<span>.</span></h2>
+                    <small>MEU ANO • 2027</small>
+                </div>
             </div>
 
-            <div>
-                <h2>evolve<span>.</span></h2>
-                <small>Meu ANO • 2027</small>
+            <span className="menu-title">PLANEJAMENTO</span>
+
+            <nav className="sidebar-menu">
+                {menuItems.map(({ id, label, icon: Icon }) => (
+                    <button
+                        key={id}
+                        className={`menu-item ${activePage === id ? 'active' : ''}`}
+                        onClick={() => setActivePage(id)}
+                    >
+                        <Icon size={20} />
+                        <span>{label}</span>
+                    </button>
+                ))}
+            </nav>
+
+            <div className="sidebar-footer">
+                <strong>Jornada de 2027</strong>
+                <p>Um dia de cada vez.</p>
             </div>
-        </div>
 
-        <span className="menu-title">PLANEJAMENTO</span>
-
-        <nav className="sidebar-menu">
-
-            {menuItems.map(({ id, label, icon: Icon}) => (
-                <button
-                    key={id}
-                    className={`menu-item ${activePage === id ? 'active' : ''}`}
-                >
-                    <Icon size={20} />
-
-                    <span>
-                        {label}
-                    </span>
-                </button>
-            ))}
-        </nav>
-
-        <div className="sidebar-footer">
-            <strong>Jornada de 2027</strong>
-            <p>Um dia de cada vez.</p>
-        </div>
-       </aside>
-    )
+        </aside>
+    );
 }
-

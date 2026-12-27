@@ -5,19 +5,23 @@ import {
     ChartNoAxesColumnIncreasing
 } from 'lucide-react'
 
-export default function StatsCarts({ daysInMonth }) {
+export default function StatsCarts({ 
+    daysInMonth,
+    activeDays = 0,
+    completedCount = 0 
+}) {
 
     const stats = [
         {
             title: 'Dias ativos',
-            value: `0 / ${daysInMonth}`,
+            value: `${activeDays} / ${daysInMonth}`,
             description: 'Neste mês',
             icon: Flame,
             color: 'orange'
         },
         {
             title: 'Atividades feitas',
-            value: 0,
+            value: completedCount,
             description: 'Neste mês',
             icon: CheckCircle2,
             color: 'green'
