@@ -4,9 +4,14 @@ import SideBar from './components/Sidebar';
 import Header from './components/Header'
 import Dashboard from './pages/Dashboard'
 
+import Books from './pages/Books'
+import useBooks from './hooks/useBook'
+
 export default function App() {
 
   const [activePage, setActivePage] = useState('dashboard');
+
+  const { books, addBook } = useBooks();
 
   const pageTitles = {
     dashboard: 'Visão geral',
@@ -31,6 +36,11 @@ export default function App() {
 
           {activePage === 'dashboard' ? (
             <Dashboard />
+          ) : activePage === 'books' ? (
+            <Books
+              books={books}
+              addBook={addBook}
+            />
           ) : (
             <h1>
               {pageTitles[activePage]}
